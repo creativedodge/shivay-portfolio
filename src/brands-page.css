@@ -1,0 +1,613 @@
+/* =========================================
+   BRANDS & VENTURES PAGE — SHIVAY™
+========================================= */
+
+.brands-page {
+  position: relative;
+  padding: 26px 0 54px;
+  color: #f4f1eb;
+  scroll-margin-top: 90px;
+}
+
+.brands-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 315px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 34px 20px 30px;
+  background-color: #0c0b0a;
+  background-size: auto 145%;
+  background-repeat: no-repeat;
+  background-position: right center;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.brands-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #090909 0%, rgba(9,9,9,.97) 30%, rgba(9,9,9,.78) 52%, rgba(9,9,9,.12) 100%),
+    linear-gradient(0deg, rgba(0,0,0,.36), transparent 45%);
+}
+
+.brands-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(241,38,49,.55), transparent);
+}
+
+.brands-hero-copy {
+  width: min(760px, 100%);
+}
+
+.brands-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 15px;
+  color: #e8e0d7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.brands-eyebrow i {
+  display: inline-block;
+  width: 31px;
+  height: 2px;
+  background: #f12631;
+}
+
+.brands-hero h2 {
+  margin: 0;
+  color: #f4f1eb;
+  font-size: clamp(38px, 4.4vw, 59px);
+  line-height: 1.04;
+  letter-spacing: -2.8px;
+  font-weight: 800;
+}
+
+.brands-hero h2 em,
+.ecosystem-intro h2 em {
+  color: #f12631;
+  font-style: normal;
+}
+
+.brands-hero-description {
+  max-width: 560px;
+  margin: 14px 0 20px;
+  color: #d1cbc3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.brands-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 9px;
+  max-width: 700px;
+}
+
+.brands-metric {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 11px;
+  background: rgba(13,13,13,.72);
+  backdrop-filter: blur(8px);
+}
+
+.brands-metric > svg {
+  flex: 0 0 auto;
+  color: #f12631;
+}
+
+.brands-metric > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brands-metric strong {
+  color: #f4f1eb;
+  font-size: 21px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.brands-metric span {
+  color: #d3cdc5;
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* VENTURE CARDS */
+
+.venture-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  padding: 23px 0 29px;
+  border-bottom: 1px solid rgba(255,255,255,.11);
+}
+
+.venture-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #171717, #0b0b0b 72%);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.venture-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(241,38,49,.72);
+  box-shadow: 0 14px 34px rgba(0,0,0,.28);
+}
+
+.venture-card-cover {
+  position: relative;
+  min-height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.venture-card-cover::before,
+.venture-card-cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.venture-card-cover::before {
+  inset: auto -14% -75% -14%;
+  height: 175px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  box-shadow: 0 -10px 0 -9px rgba(255,255,255,.16), 0 -22px 0 -21px rgba(255,255,255,.1);
+}
+
+.venture-card-cover::after {
+  width: 190px;
+  height: 190px;
+  right: -95px;
+  top: -105px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+  filter: blur(3px);
+}
+
+.venture-cd .venture-card-cover {
+  background: radial-gradient(ellipse at 35% 85%, #4b101d 0%, #1e1018 48%, #100e13 100%);
+}
+
+.venture-fmj .venture-card-cover {
+  background: radial-gradient(ellipse at 72% 18%, #6d6857 0%, #24323a 48%, #0e151d 100%);
+}
+
+.venture-edu .venture-card-cover {
+  background: radial-gradient(ellipse at 48% 100%, #263d86 0%, #17234b 48%, #0d1226 100%);
+}
+
+.venture-hms .venture-card-cover {
+  background: radial-gradient(ellipse at 75% 80%, #18583d 0%, #112b26 48%, #0b1716 100%);
+}
+
+.venture-evo .venture-card-cover {
+  background: radial-gradient(ellipse at 50% 90%, #3c1c46 0%, #1c1029 48%, #0e0d16 100%);
+}
+
+.venture-cover-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 100px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+.venture-cover-orbit-one {
+  bottom: -55px;
+  left: -40px;
+}
+
+.venture-cover-orbit-two {
+  bottom: -70px;
+  right: -55px;
+  transform: rotate(15deg);
+  opacity: .6;
+}
+
+.venture-cover-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 20px 8px;
+  text-align: center;
+}
+
+.venture-cover-brand .brand-symbol {
+  width: 52px;
+  height: 49px;
+  font-size: 43px;
+  line-height: 1;
+}
+
+.venture-fmj .venture-cover-brand .brand-symbol { font-size: 38px; }
+.venture-edu .venture-cover-brand .brand-symbol { font-size: 40px; }
+.venture-hms .venture-cover-brand .brand-symbol { font-size: 49px; }
+.venture-evo .venture-cover-brand .brand-symbol { font-size: 52px; }
+
+.venture-cover-brand > strong {
+  color: #fff;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.venture-cover-brand > span:last-child {
+  color: rgba(255,255,255,.78);
+  font-size: 10px;
+}
+
+.venture-role {
+  position: absolute;
+  left: 13px;
+  bottom: 10px;
+  color: rgba(255,255,255,.62);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.venture-card-info {
+  min-height: 195px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px 14px 14px;
+}
+
+.venture-card-info h3 {
+  margin: 0 0 8px;
+  color: #f4f1eb;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -.25px;
+}
+
+.venture-card-info > p {
+  margin: 0;
+  color: #c7c1b9;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.venture-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+.venture-tags span {
+  padding: 5px 9px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
+  color: #e2ddd6;
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.venture-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #f4f1eb;
+  font-size: 10px;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.venture-link:hover { color: #f12631; }
+
+/* CONNECTED ECOSYSTEM */
+
+.ecosystem-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, .95fr) minmax(350px, 1.45fr) minmax(210px, .82fr);
+  align-items: center;
+  gap: 26px;
+  min-height: 300px;
+  margin-top: 0;
+  padding: 28px 17px 22px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(241,38,49,.34);
+  background:
+    radial-gradient(ellipse at 6% 45%, rgba(241,38,49,.14), transparent 34%),
+    linear-gradient(100deg, rgba(37,17,18,.62), rgba(11,11,11,.18) 55%, rgba(11,11,11,.6));
+}
+
+.ecosystem-intro .brands-eyebrow,
+.ecosystem-vision .brands-eyebrow { margin-bottom: 17px; }
+
+.ecosystem-intro h2 {
+  max-width: 330px;
+  margin: 0 0 16px;
+  color: #f4f1eb;
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+}
+
+.ecosystem-intro > p:last-child {
+  max-width: 340px;
+  margin: 0;
+  color: #c7c1b9;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ecosystem-orbit {
+  position: relative;
+  min-height: 285px;
+  isolation: isolate;
+}
+
+.ecosystem-connectors {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ecosystem-connectors line {
+  stroke: rgba(241,38,49,.5);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.ecosystem-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(241,38,49,.8);
+  border-radius: 50%;
+  background: radial-gradient(circle, #291014, #100d10 72%);
+  box-shadow: 0 0 28px rgba(241,38,49,.18), inset 0 0 22px rgba(241,38,49,.1);
+  transform: translate(-50%, -50%);
+}
+
+.ecosystem-core-mark {
+  color: #f12631;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -7px;
+  transform: skew(-14deg);
+  margin-left: -6px;
+}
+
+.ecosystem-core-mark span { color: #e6d9d6; }
+
+.ecosystem-core > strong {
+  margin-top: 7px;
+  color: #f4f1eb;
+  font-size: 11px;
+}
+
+.ecosystem-satellite {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 128px;
+}
+
+.satellite-mark {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: #141313;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(0,0,0,.32);
+}
+
+.satellite-mark.cd-mark { color: #f12631; }
+.satellite-mark.fmj-mark { color: #fff; }
+.satellite-mark.edu-mark { color: #627eff; }
+.satellite-mark.hms-mark { color: #59cc53; font-size: 36px; }
+.satellite-mark.evo-mark { color: #a46aff; font-size: 36px; }
+
+.ecosystem-satellite > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ecosystem-satellite strong {
+  color: #f4f1eb;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ecosystem-satellite small {
+  color: #bcb5ad;
+  font-size: 10px;
+}
+
+.satellite-cd { top: 4%; left: 0; }
+.satellite-fmj { top: 4%; right: 0; }
+.satellite-edu { bottom: 17%; left: 0; }
+.satellite-hms { bottom: 17%; right: 0; }
+.satellite-evo { bottom: -2%; left: 50%; transform: translateX(-50%); }
+
+.ecosystem-vision {
+  min-height: 220px;
+  padding-left: 26px;
+  border-left: 1px solid rgba(255,255,255,.2);
+}
+
+.vision-quote-mark {
+  display: block;
+  margin: 4px 0 -13px;
+  color: #f12631;
+  font-family: Georgia, serif;
+  font-size: 54px;
+  line-height: 1;
+}
+
+.ecosystem-vision blockquote {
+  margin: 0;
+  color: #e7e1d9;
+  font-size: 14px;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.vision-signature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: #f4f1eb;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-style: italic;
+  transform: rotate(-7deg);
+}
+
+.vision-signature i {
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background: #f12631;
+  transform: rotate(7deg);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .venture-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ecosystem-section {
+    grid-template-columns: minmax(220px, .8fr) minmax(330px, 1.2fr);
+  }
+  .ecosystem-vision {
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255,255,255,.2);
+  }
+  .ecosystem-vision blockquote { max-width: 650px; }
+}
+
+@media (max-width: 760px) {
+  .brands-page { padding: 18px 0 38px; }
+  .brands-hero {
+    min-height: 405px;
+    padding: 28px 18px 23px;
+    align-items: flex-start;
+    background-size: auto 82%;
+    background-position: 62% bottom;
+  }
+  .brands-hero::before {
+    background: linear-gradient(180deg, #090909 0%, rgba(9,9,9,.97) 42%, rgba(9,9,9,.64) 73%, rgba(9,9,9,.22) 100%);
+  }
+  .brands-hero h2 { font-size: clamp(35px, 10vw, 48px); letter-spacing: -1.9px; }
+  .brands-hero-description { max-width: 440px; font-size: 12px; }
+  .brands-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 440px;
+    gap: 8px;
+  }
+  .brands-metric { min-height: 58px; padding: 8px 10px; gap: 9px; }
+  .brands-metric > svg { width: 21px; height: 21px; }
+  .brands-metric strong { font-size: 18px; }
+  .brands-metric span { font-size: 9px; }
+  .venture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 18px 0 23px; }
+  .venture-card-cover { min-height: 130px; }
+  .venture-card-info { min-height: 205px; padding: 12px 11px; }
+  .venture-card-info h3 { font-size: 12px; }
+  .venture-card-info > p { font-size: 10px; }
+  .venture-tags { gap: 5px; }
+  .venture-tags span { font-size: 8px; padding: 5px 7px; }
+  .venture-role { font-size: 7px; left: 9px; bottom: 8px; }
+  .venture-cover-brand > strong { font-size: 12px; }
+  .venture-cover-brand > span:last-child { font-size: 8px; }
+  .venture-cover-brand .brand-symbol,
+  .venture-fmj .venture-cover-brand .brand-symbol,
+  .venture-edu .venture-cover-brand .brand-symbol,
+  .venture-hms .venture-cover-brand .brand-symbol,
+  .venture-evo .venture-cover-brand .brand-symbol { font-size: 34px; }
+  .ecosystem-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px 7px 24px;
+  }
+  .ecosystem-intro h2 { max-width: 470px; }
+  .ecosystem-intro > p:last-child { max-width: 480px; }
+  .ecosystem-orbit { min-height: 295px; }
+  .ecosystem-vision { grid-column: auto; padding-top: 18px; }
+  .ecosystem-vision blockquote { font-size: 13px; }
+}
+
+@media (max-width: 430px) {
+  .venture-grid { grid-template-columns: 1fr; }
+  .venture-card-cover { min-height: 155px; }
+  .venture-card-info { min-height: 0; }
+  .venture-tags { margin-top: 0; }
+  .ecosystem-orbit { min-height: 330px; }
+  .ecosystem-satellite { min-width: 115px; gap: 6px; }
+  .satellite-mark { flex-basis: 43px; width: 43px; height: 43px; }
+  .ecosystem-satellite strong { font-size: 9px; }
+  .ecosystem-satellite small { font-size: 8px; }
+  .satellite-cd { left: -2%; }
+  .satellite-fmj { right: -2%; }
+  .satellite-edu { left: -2%; }
+  .satellite-hms { right: -2%; }
+}

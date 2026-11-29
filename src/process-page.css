@@ -1,0 +1,518 @@
+/* SHIVAY™ — PROCESS PAGE */
+.process-page {
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 48px;
+  color: #f4f1eb;
+  background: #090909;
+}
+
+.process-hero {
+  position: relative;
+  min-height: 335px;
+  display: flex;
+  align-items: center;
+  padding: 38px 38px 42px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.process-hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: url("./assets/workspace-reference.jpg");
+  background-size: cover;
+  background-position: center 53%;
+  opacity: .83;
+}
+
+.process-hero-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #090909 0%, rgba(9,9,9,.96) 23%, rgba(9,9,9,.73) 43%, rgba(9,9,9,.08) 100%), linear-gradient(0deg, #090909 0%, transparent 22%, rgba(0,0,0,.08) 100%);
+}
+
+.process-hero-copy {
+  position: relative;
+  max-width: 530px;
+  padding: 8px 0;
+}
+
+.process-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #f4f1eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.process-eyebrow i {
+  display: inline-block;
+  width: 31px;
+  height: 2px;
+  background: #f12631;
+}
+
+.process-hero h1 {
+  margin: 22px 0 17px;
+  color: #f4f1eb;
+  font-size: clamp(43px, 5.5vw, 70px);
+  line-height: .99;
+  letter-spacing: -3px;
+  font-weight: 700;
+}
+
+.process-hero h1 em {
+  color: #f12631;
+  font-style: normal;
+}
+
+.process-hero-description {
+  max-width: 470px;
+  color: #d0cbc4;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.process-hero-note {
+  position: absolute;
+  right: 36px;
+  bottom: 37px;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 17px 20px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
+  background: rgba(9,9,9,.58);
+  backdrop-filter: blur(8px);
+}
+
+.process-hero-note .note-kicker {
+  color: #f12631;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.process-hero-note strong {
+  color: #f4f1eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.process-hero-note > span:last-child {
+  color: #bdb6ad;
+  font-size: 11px;
+}
+
+.process-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 7px 8px 20px;
+}
+
+.process-section-heading > span {
+  color: #d4cec6;
+  font-size: 12px;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0 8px 30px;
+  border-bottom: 1px solid #292929;
+}
+
+.process-step-card {
+  position: relative;
+  min-height: 190px;
+  padding: 18px 17px 17px;
+  border: 1px solid #303030;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #171717, #101010);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.process-step-card:hover {
+  border-color: #f12631;
+  transform: translateY(-4px);
+}
+
+.process-step-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  color: #f4f1eb;
+  background: #242424;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.process-step-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(241,38,49,.15);
+  border-radius: 12px;
+  color: #f12631;
+  background: rgba(241,38,49,.10);
+}
+
+.process-step-card h3 {
+  margin: 0 0 8px;
+  color: #f4f1eb;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.process-step-card p {
+  color: #c9c3bb;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.process-tools-section {
+  padding: 26px 8px 0;
+}
+
+.process-tools-section .process-section-heading {
+  margin: 0 0 17px;
+}
+
+.process-tools-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1.35fr 1.35fr 1.25fr;
+  padding: 20px 12px;
+  border: 1px solid #303030;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #171717, #101010);
+}
+
+.process-tool-group {
+  min-width: 0;
+  padding: 0 16px;
+  border-right: 1px solid #45413d;
+}
+
+.process-tool-group:last-child {
+  border-right: 0;
+}
+
+.process-tool-group h3 {
+  min-height: 34px;
+  margin-bottom: 12px;
+  color: #f4f1eb;
+  font-size: 13px;
+}
+
+.process-tool-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.process-tool-token {
+  min-width: 35px;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3b3937;
+  border-radius: 7px;
+  color: #f4f1eb;
+  background: #202020;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.process-tool-token:hover {
+  color: #ff454f;
+  border-color: #f12631;
+}
+
+.process-cta {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 64px minmax(210px, 1.05fr) minmax(220px, 1.2fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin: 40px 0 0;
+  padding: 22px 28px;
+  min-height: 110px;
+  border: 1px solid rgba(241,38,49,.65);
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 5% 50%, rgba(241,38,49,.2), transparent 45%), linear-gradient(100deg, #211313, #111 75%);
+}
+
+.process-cta::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -85px;
+  width: 360px;
+  height: 150px;
+  border-top: 1px solid rgba(241,38,49,.48);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  box-shadow: 0 -12px 0 -11px rgba(241,38,49,.42), 0 -24px 0 -23px rgba(241,38,49,.28);
+  pointer-events: none;
+}
+
+.process-cta-icon {
+  display: grid;
+  place-items: center;
+  color: #f12631;
+}
+
+.process-cta h2 {
+  color: #f4f1eb;
+  font-size: clamp(17px, 2vw, 24px);
+  letter-spacing: -.5px;
+}
+
+.process-cta p {
+  max-width: 430px;
+  padding-left: 22px;
+  border-left: 1px solid #5a4843;
+  color: #ddd6ce;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.process-cta a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border: 1px solid #f12631;
+  border-radius: 8px;
+  color: white;
+  background: #f12631;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.process-cta a:hover {
+  background: #d91f2a;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+  .process-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .process-tools-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .process-tool-group:nth-child(3) {
+    border-right: 0;
+  }
+  .process-cta {
+    grid-template-columns: 48px 1fr auto;
+  }
+  .process-cta p {
+    grid-column: 2;
+    grid-row: 2;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .process-cta a {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .process-hero {
+    min-height: 390px;
+    align-items: flex-start;
+    padding: 42px 22px 30px;
+  }
+  .process-hero-image {
+    background-position: 62% center;
+    opacity: .55;
+  }
+  .process-hero-shade {
+    background: linear-gradient(90deg, rgba(9,9,9,.98), rgba(9,9,9,.72)), linear-gradient(0deg, #090909 0%, transparent 55%);
+  }
+  .process-hero h1 {
+    font-size: 47px;
+    letter-spacing: -2px;
+  }
+  .process-hero-description {
+    font-size: 13px;
+  }
+  .process-hero-note {
+    right: 20px;
+    left: 20px;
+    bottom: 20px;
+    max-width: none;
+  }
+  .process-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    margin: 22px 2px 16px;
+  }
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 2px 24px;
+  }
+  .process-step-card {
+    min-height: 0;
+    padding: 18px 18px 18px 86px;
+  }
+  .process-step-icon {
+    position: absolute;
+    top: 19px;
+    left: 17px;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+  }
+  .process-step-number {
+    top: 8px;
+    left: 8px;
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+  .process-step-card h3 {
+    font-size: 15px;
+  }
+  .process-tools-section {
+    padding: 23px 2px 0;
+  }
+  .process-tools-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+    padding: 18px 8px;
+  }
+  .process-tool-group {
+    padding: 0 10px;
+  }
+  .process-tool-group:nth-child(2n) {
+    border-right: 0;
+  }
+  .process-tool-group:nth-child(3) {
+    border-right: 1px solid #45413d;
+  }
+  .process-tool-group:last-child {
+    border-right: 0;
+  }
+  .process-tool-group h3 {
+    font-size: 11px;
+  }
+  .process-tool-token {
+    min-width: 30px;
+    height: 30px;
+    font-size: 9px;
+  }
+  .process-cta {
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 21px 18px;
+  }
+  .process-cta h2 {
+    font-size: 18px;
+  }
+  .process-cta p {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    font-size: 12px;
+  }
+  .process-cta a {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+
+/* TOOL TECHNOLOGY LOGOS — icon-only treatment */
+.process-tool-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.process-tool-logo {
+  width: 36px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #f4f1eb;
+  cursor: default;
+  transition: transform .22s ease, background .22s ease, filter .22s ease;
+}
+
+.process-tool-logo img {
+  display: block;
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.process-tool-logo.github img {
+  filter: brightness(0) invert(1);
+}
+
+.process-tool-logo.openai img {
+  filter: brightness(0) invert(1);
+}
+
+.process-tool-logo.process-tool-generic {
+  color: #f12631;
+}
+
+.process-tool-logo:hover {
+  transform: translateY(-4px) scale(1.08);
+  background: rgba(255,255,255,.045);
+}
+
+@media (max-width: 700px) {
+  .process-tool-list {
+    gap: 12px;
+  }
+
+  .process-tool-logo {
+    width: 32px;
+    height: 34px;
+  }
+
+  .process-tool-logo img {
+    width: 28px;
+    height: 28px;
+  }
+}
