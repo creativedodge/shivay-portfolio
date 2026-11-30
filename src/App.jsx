@@ -1,7 +1,11 @@
 import "./styles.css";
+import "./brand-logo.css";
 import "./work-page.css";
 import "./brands-page.css";
+import "./case-study-links.css";
 import { useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import CaseStudyPage from "./CaseStudyPage.jsx";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -18,10 +22,18 @@ import {
   Download,
 } from "lucide-react";
 import ProcessSection from "./ProcessSection.jsx";
+import shivayLogo from "./assets/shivay-logo.png";
 import workspaceImage from "./assets/workspace-reference.jpg";
 import flyMyJourneyImage from "./assets/fly-my-journey.png";
 import ezetoLmsImage from "./assets/ezeto-lms.png";
 import enhanceDermaImage from "./assets/enhancederma.png";
+import madanCommunicationImage from "./assets/madan-communication.webp";
+import dentistStudioImage from "./assets/the-dentist-studio.webp";
+import hotelKingParkAvenueImage from "./assets/hotel-king-park-avenue.webp";
+import abConstructionImage from "./assets/ab-construction.webp";
+import jaiDeviHospitalImage from "./assets/jai-devi-hospital.webp";
+import bvMahasabhaImage from "./assets/bv-mahasabha.webp";
+import drSovikYadavOrthoCareImage from "./assets/dr-sovik-yadav-ortho-care.webp";
 import ContactSection from "./ContactSection.jsx";
 const navItems = [
   ["Home", "#home"],
@@ -63,8 +75,7 @@ function Header() {
   return (
     <header className="header">
       <a className="logo" href="#home" aria-label="SHIVAY home">
-        <span className="logo-mark">N</span>
-        <span>SHIVAY<sup>™</sup></span>
+        <img className="shivay-brand-logo" src={shivayLogo} alt="SHIVAY™" />
       </a>
 
       <nav className={menuOpen ? "nav nav-open" : "nav"}>
@@ -220,6 +231,7 @@ function WorkPreview() {
 
   const featuredProject = {
     name: "Fly My Journey",
+    slug: "fly-my-journey",
     category: "TRAVEL & HOLIDAY PLATFORM",
     description:
       "An AI-powered travel platform bringing trip planning, flights, hotels, holiday packages and travel assistance into one experience.",
@@ -238,6 +250,7 @@ function WorkPreview() {
     {
       number: "02",
       name: "Lead Management System",
+      slug: "lead-management-system",
       brand: "EZETO LMS",
       category: "CRM & LEAD MANAGEMENT",
       group: "Platforms",
@@ -253,6 +266,7 @@ function WorkPreview() {
     {
       number: "03",
       name: "EnhanceDerma.in",
+      slug: "enhancederma",
       brand: "ENHANCE DERMA",
       category: "SKINCARE E-COMMERCE",
       group: "Healthcare",
@@ -268,13 +282,14 @@ function WorkPreview() {
     {
       number: "04",
       name: "Madan Communication",
+      slug: "madan-communication",
       brand: "MADAN COMMUNICATION",
       category: "REPAIR & RETAIL",
       group: "Business & Services",
       description:
         "A business website for mobile and laptop repair, device accessories, Apple services and personalization offerings.",
-      image: null,
-      imageAlt: "Madan Communication website preview",
+      image: madanCommunicationImage,
+      imageAlt: "Madan Communication homepage website screenshot",
       mark: "MC",
       theme: "madan",
       tags: ["Business Website", "Repair Services", "Retail"],
@@ -283,13 +298,14 @@ function WorkPreview() {
     {
       number: "05",
       name: "The Dentist Studio",
+      slug: "the-dentist-studio",
       brand: "THE DENTIST STUDIO",
       category: "DENTAL HEALTHCARE",
       group: "Healthcare",
       description:
         "A dental clinic website presenting treatments, doctor information, clinic details and appointment enquiries.",
-      image: null,
-      imageAlt: "The Dentist Studio website preview",
+      image: dentistStudioImage,
+      imageAlt: "The Dentist Studio homepage website screenshot",
       mark: "TDS",
       theme: "dentist",
       tags: ["Healthcare", "Appointments", "Website"],
@@ -298,13 +314,14 @@ function WorkPreview() {
     {
       number: "06",
       name: "Hotel King Park Avenue",
+      slug: "hotel-king-park-avenue",
       brand: "KING PARK AVENUE",
       category: "HOSPITALITY WEBSITE",
       group: "Hospitality",
       description:
         "A hotel website for exploring rooms, dining, facilities, gallery information and stay enquiries in Agra.",
-      image: null,
-      imageAlt: "Hotel King Park Avenue website preview",
+      image: hotelKingParkAvenueImage,
+      imageAlt: "Hotel King Park Avenue homepage website screenshot",
       mark: "KPA",
       theme: "hotel",
       tags: ["Hospitality", "Hotel", "Enquiries"],
@@ -313,13 +330,14 @@ function WorkPreview() {
     {
       number: "07",
       name: "A.B. Construction",
+      slug: "ab-construction",
       brand: "A.B. CONSTRUCTION",
       category: "CONSTRUCTION & SUPPLY",
       group: "Business & Services",
       description:
         "A supplier website showcasing construction materials, product categories, service coverage and quote enquiries.",
-      image: null,
-      imageAlt: "A.B. Construction website preview",
+      image: abConstructionImage,
+      imageAlt: "A.B. Construction homepage website screenshot",
       mark: "AB",
       theme: "construction",
       tags: ["Business Website", "Construction", "Catalogue"],
@@ -328,13 +346,14 @@ function WorkPreview() {
     {
       number: "08",
       name: "Jai Devi Hospital",
+      slug: "jai-devi-hospital",
       brand: "JAI DEVI HOSPITAL",
       category: "MULTISPECIALITY HOSPITAL",
       group: "Healthcare",
       description:
         "A hospital website presenting departments, doctors, facilities and appointment information for patients.",
-      image: null,
-      imageAlt: "Jai Devi Hospital website preview",
+      image: jaiDeviHospitalImage,
+      imageAlt: "Jai Devi Hospital homepage website screenshot",
       mark: "JD",
       theme: "hospital",
       tags: ["Healthcare", "Hospital", "Appointments"],
@@ -343,13 +362,14 @@ function WorkPreview() {
     {
       number: "09",
       name: "Bhartiya Vaishya Mahasabha",
+      slug: "bv-mahasabha",
       brand: "BV MAHASABHA",
       category: "COMMUNITY & ORGANIZATION PORTAL",
       group: "Business & Services",
       description:
         "An organization portal for membership information, community activities, events, news and media updates.",
-      image: null,
-      imageAlt: "Bhartiya Vaishya Mahasabha website preview",
+      image: bvMahasabhaImage,
+      imageAlt: "Bhartiya Vaishya Mahasabha homepage website screenshot",
       mark: "BV",
       theme: "community",
       tags: ["Organization", "Membership", "Portal"],
@@ -358,13 +378,14 @@ function WorkPreview() {
     {
       number: "10",
       name: "Dr. Sovik Yadav Ortho Care",
+      slug: "dr-sovik-yadav-ortho-care",
       brand: "ORTHO CARE",
       category: "ORTHOPAEDIC & CLINIC WEBSITE",
       group: "Healthcare",
       description:
         "A specialist clinic website presenting orthopaedic expertise, doctor profiles and consultation information.",
-      image: null,
-      imageAlt: "Dr. Sovik Yadav Ortho Care website preview",
+      image: drSovikYadavOrthoCareImage,
+      imageAlt: "Dr. Sovik Yadav Ortho Care homepage website screenshot",
       mark: "SY",
       theme: "ortho",
       tags: ["Healthcare", "Orthopaedics", "Clinic"],
@@ -436,11 +457,14 @@ function WorkPreview() {
               ))}
             </div>
             <div className="work-featured-actions">
-              <a href="#work-projects" className="work-primary-action">
-                Explore Projects <ArrowUpRight size={15} />
-              </a>
+              <Link to={`/work/${featuredProject.slug}`} className="work-primary-action">
+                Full Case Study <ArrowUpRight size={15} />
+              </Link>
               <a href={featuredProject.url} target="_blank" rel="noreferrer" className="work-secondary-action">
                 Live Preview <ArrowUpRight size={15} />
+              </a>
+              <a href="#work-projects" className="work-secondary-action">
+                All Projects <ArrowUpRight size={15} />
               </a>
             </div>
           </div>
@@ -496,15 +520,18 @@ function WorkPreview() {
               <div className="work-project-tags">
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
-              {project.url ? (
-                <a className="work-project-link" href={project.url} target="_blank" rel="noreferrer">
-                  Visit Live Website <ArrowUpRight size={14} />
-                </a>
-              ) : (
-                <a className="work-project-link" href="#contact">
-                  Request Project Details <ArrowUpRight size={14} />
-                </a>
-              )}
+              <div className="work-project-actions">
+                {project.url ? (
+                  <a className="work-project-link" href={project.url} target="_blank" rel="noreferrer">
+                    Live Website <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <span className="work-project-private">Private / Preview</span>
+                )}
+                <Link className="work-project-link case-study-link" to={`/work/${project.slug}`}>
+                  Case Study <ArrowUpRight size={14} />
+                </Link>
+              </div>
             </div>
           </motion.article>
         ))}
@@ -695,6 +722,7 @@ function BrandsSection() {
   const ventures = [
     {
       key: "cd",
+      slug: "creative-dodge-technologies",
       brand: { key: "cd", mark: "C", name: "Creative Dodge" },
       coverTitle: "Creative Dodge®",
       coverSubtitle: "Technologies",
@@ -705,6 +733,7 @@ function BrandsSection() {
     },
     {
       key: "fmj",
+      slug: "fly-my-journey",
       brand: { key: "fmj", mark: "✈", name: "Fly My Journey" },
       coverTitle: "Fly My Journey®",
       coverSubtitle: "Travel & Holiday Platform",
@@ -716,6 +745,7 @@ function BrandsSection() {
     },
     {
       key: "edu",
+      slug: "edunexa",
       brand: { key: "edu", mark: "▣", name: "EduNexa" },
       coverTitle: "EduNexa®",
       coverSubtitle: "Education Management",
@@ -726,6 +756,7 @@ function BrandsSection() {
     },
     {
       key: "hms",
+      slug: "hospital-management-system",
       brand: { key: "hms", mark: "+", name: "HMS" },
       coverTitle: "HMS®",
       coverSubtitle: "Hospital Management",
@@ -736,6 +767,7 @@ function BrandsSection() {
     },
     {
       key: "evo",
+      slug: "evolink",
       brand: { key: "evo", mark: "∞", name: "EVOLINK" },
       coverTitle: "EVOLINK®",
       coverSubtitle: "Skills • Earning • Hiring",
@@ -801,15 +833,20 @@ function BrandsSection() {
               <div className="venture-tags">
                 {venture.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
-              {venture.url ? (
-                <a href={venture.url} target="_blank" rel="noreferrer" className="venture-link">
-                  Explore Venture <ArrowUpRight size={14} />
-                </a>
-              ) : (
-                <a href="#contact" className="venture-link">
-                  Know More <ArrowUpRight size={14} />
-                </a>
-              )}
+              <div className="venture-actions">
+                {venture.url ? (
+                  <a href={venture.url} target="_blank" rel="noreferrer" className="venture-link">
+                    Explore Venture <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <a href="#contact" className="venture-link">
+                    Know More <ArrowUpRight size={14} />
+                  </a>
+                )}
+                <Link to={`/work/${venture.slug}`} className="venture-case-link">
+                  Case Study <ArrowUpRight size={13} />
+                </Link>
+              </div>
             </div>
           </motion.article>
         ))}
@@ -887,7 +924,7 @@ function Footer() {
   );
 }
 
-export default function App() {
+function PortfolioHome() {
   return (
     <div className="site">
       <Header />
@@ -905,5 +942,17 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/work/:slug" element={<CaseStudyPage />} />
+        <Route path="*" element={<CaseStudyPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

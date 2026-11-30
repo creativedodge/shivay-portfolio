@@ -1,0 +1,56 @@
+/* Dedicated case-study links inside the existing Work and Brands cards */
+.work-project-actions,
+.venture-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.work-project-actions .work-project-link,
+.venture-actions .venture-link,
+.venture-case-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 31px;
+  padding: 7px 10px;
+  border: 1px solid #403a36;
+  border-radius: 7px;
+  color: #eee9e1;
+  background: rgba(255,255,255,.035);
+  font-size: 10px;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.work-project-actions .work-project-link:hover,
+.venture-actions .venture-link:hover,
+.venture-case-link:hover {
+  color: #fff;
+  border-color: #f12631;
+  background: rgba(241,38,49,.1);
+}
+
+.work-project-private {
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 7px 10px;
+  border: 1px solid #403a36;
+  border-radius: 7px;
+  color: #a9a29a;
+  font-size: 10px;
+}
+
+.venture-actions { margin-top: 13px; }
+.venture-actions .venture-link { border-color: rgba(241,38,49,.4); }
+
+@media (max-width: 520px) {
+  .work-project-actions,
+  .venture-actions { gap: 7px; }
+  .work-project-actions .work-project-link,
+  .venture-actions .venture-link,
+  .venture-case-link { font-size: 9px; padding: 7px 8px; }
+}

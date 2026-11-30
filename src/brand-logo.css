@@ -1,0 +1,35 @@
+/* SHIVAY™ brand logo — transparent artwork */
+.shivay-brand-logo {
+  display: block;
+  width: clamp(142px, 11.6vw, 170px);
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.case-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .shivay-brand-logo {
+    width: 132px;
+    max-height: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  .shivay-brand-logo {
+    width: 118px;
+  }
+}
